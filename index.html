@@ -50,10 +50,15 @@ footer{text-align:center;margin-top:32px;font:10px/1.6 PS2P,monospace;color:var(
   <h1>Quejas rápidas</h1>
   <div id="list"></div>
   <button id="add">+ Añadir empresa</button>
-  <h2>Registro</h2>
+  <div class="row"><button id="settings">Mis datos</button><button id="backup">Copia de seguridad</button></div>
+  <div class="row"><button id="history">Ver registro</button></div>
+</section>
+
+<section id="logview" hidden>
+  <h1>Registro</h1>
   <p class="mut">Correos preparados desde la app. Comprueba en «Enviados» que salieron.</p>
   <ul id="log"></ul>
-  <div class="row"><button id="settings">Mis datos</button><button id="backup">Copia de seguridad</button></div>
+  <button type="button" class="back">Volver</button>
 </section>
 
 <form id="send" hidden>
@@ -110,7 +115,7 @@ const DEF={subj:'Queja sobre el servicio – línea {linea}',
 reasons:'Retraso excesivo\nEl vehículo no pasó\nNo paró en la parada\nVehículo lleno\nAire acondicionado o calefacción\nTrato del personal',
 body:'Buenos días:\n\nQuiero presentar una queja por el siguiente incidente.\n\nMotivo: {motivo}\nLínea: {linea}\nParada o lugar: {parada}\nFecha y hora: {fecha}\n\n{detalle}\n\nSolicito una respuesta por escrito y las medidas necesarias para que no se repita.\n\nUn saludo,\n{nombre}\n{dni}\n{email}'};
 let cur=null, reason='';
-function show(id){for(const s of ['home','send','company','me','data'])$(s).hidden=s!==id;say('');scrollTo(0,0)}
+function show(id){for(const s of ['home','logview','send','company','me','data'])$(s).hidden=s!==id;say('');scrollTo(0,0)}
 function el(tag,props){return Object.assign(document.createElement(tag),props)}
 function home(){
   $('list').replaceChildren(...S.companies.map(c=>{
@@ -155,6 +160,7 @@ function edit(c){
   $('cname').value=x.name;$('cmail').value=x.mail;$('csubj').value=x.subj;$('creasons').value=x.reasons;$('cbody').value=x.body;
   $('del').hidden=!c;$('del').textContent='Borrar';show('company')
 }
+$('history').onclick=()=>{home();show('logview')};
 $('add').onclick=()=>edit(null);
 $('company').onsubmit=e=>{e.preventDefault();
   const x={name:$('cname').value.trim(),mail:$('cmail').value.trim(),subj:$('csubj').value,reasons:$('creasons').value,body:$('cbody').value};
